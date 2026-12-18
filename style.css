@@ -1,0 +1,29 @@
+:root{color-scheme:dark;--bg:#0b0e13;--bg2:#10151c;--card:#131a22;--line:#1d2731;--ink:#e8edf3;--mut:#8b98a8;--acc:#13c8f5;--acc2:#0a6f8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,14,19,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;height:66px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo b{color:var(--acc)}
+nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
+nav a{padding:10px 12px;border-radius:8px;color:var(--mut);font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--acc2);color:var(--acc);background:rgba(19,200,245,.06);cursor:pointer;font-family:inherit}
+.btn.p{background:var(--acc);color:#04131a;border-color:var(--acc);box-shadow:0 0 28px rgba(19,200,245,.35)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc2);background:rgba(19,200,245,.08);padding:3px 10px;border-radius:5px}
+.meta{color:var(--mut);font-size:13px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:22px 0 20px;font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--mut);font-size:18px;max-width:58ch;margin:0 0 32px}
+.sub{color:var(--mut);margin:0 0 32px;max-width:65ch}
+section{padding:80px 0;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+@media(max-width:900px){header .btn{display:none}}
+@media(max-width:600px){nav a{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

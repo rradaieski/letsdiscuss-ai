@@ -4,127 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>letsdiscuss.ai</title>
-<meta name="claude:search" content="Site editorial em português sobre IA, data centers, TI e OT, com artigo em destaque, lista de artigos filtrável por categoria, seção de posts do LinkedIn, página sobre e inscrição em newsletter. Visual escuro com destaque ciano e ilustração de racks de data center. Parecido com um blog ou revista de tecnologia.">
+<meta name="claude:search" content="Site editorial em português sobre IA, data centers, TI e OT, com artigo em destaque na capa, lista de artigos, seção do LinkedIn, página sobre e inscrição em newsletter. Visual escuro com destaque ciano e imagem de capa de um data center com painéis solares. Parecido com um blog ou revista de tecnologia.">
 <meta name="description" content="Análises e informações sobre o mercado de IA, Data Centers, TI e OT.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta property="og:title" content="letsdiscuss.ai">
+<meta property="og:description" content="Análises e informações sobre o mercado de IA, Data Centers, TI e OT.">
+<meta property="og:image" content="https://letsdiscuss.ai/img/data-center-nao-e-vilao-og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:dark;--bg:#0b0e13;--bg2:#10151c;--card:#131a22;--line:#1d2731;--ink:#e8edf3;--mut:#8b98a8;--acc:#13c8f5;--acc2:#0a6f8a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-.w{max-width:1240px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:rgba(11,14,19,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:24px;height:66px}
-.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}.logo b{color:var(--acc)}
-nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto}
-nav a{padding:10px 12px;border-radius:8px;color:var(--mut);font-weight:500;font-size:15px;white-space:nowrap}
-nav a:hover,nav a.on{color:var(--acc)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--acc2);color:var(--acc);background:rgba(19,200,245,.06);cursor:pointer;font-family:inherit}
-.btn.p{background:var(--acc);color:#04131a;border-color:var(--acc);box-shadow:0 0 28px rgba(19,200,245,.35)}
-.btn:focus-visible,nav a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc2);background:rgba(19,200,245,.08);padding:3px 10px;border-radius:5px}
-.hero{position:relative;background:radial-gradient(600px 400px at 78% 40%,rgba(19,200,245,.12),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;background-color:var(--bg)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,19,.55),var(--bg));pointer-events:none}
-.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:88px;padding-bottom:96px}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-.03em;margin:22px 0 20px;font-weight:800}
-.lead{color:var(--mut);font-size:18px;max-width:58ch;margin:0 0 32px}
-.meta{color:var(--mut);font-size:13px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
-.art svg{width:100%;height:auto;display:block}
-section{padding:80px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
-.sub{color:var(--mut);margin:0 0 32px;max-width:65ch}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
-.filters button.on{color:#04131a;background:var(--acc);border-color:var(--acc)}
+.hero{background:radial-gradient(600px 400px at 78% 40%,rgba(19,200,245,.12),transparent 70%),var(--bg)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
+.hero h1{font-size:clamp(34px,4.6vw,54px)}
+.hero img{border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--acc2);transform:translateY(-2px)}
+.card .in{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:20px;line-height:1.25;margin:14px 0 10px;letter-spacing:-.01em}
 .card p{color:var(--mut);font-size:15px;margin:0 0 18px;flex:1}
-.card .more{color:var(--acc);font-weight:600;font-size:14px}
-.note{color:var(--mut);font-size:13px;margin-top:20px}
+.card .more{color:var(--acc);font-weight:600;font-size:14px;margin-top:12px}
+.soon{display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--mut)}
+.soon b{color:var(--ink);font-size:18px;margin-bottom:6px}
 .li{background:linear-gradient(135deg,#0d2a35,var(--bg) 65%)}
-.li .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.post{display:block;padding:20px 0;border-bottom:1px solid var(--line)}
-.post:first-child{padding-top:0}
-.post strong{display:block;font-size:17px;margin-bottom:4px}
-.post span{color:var(--mut);font-size:14px}
+.li .w{max-width:860px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:32px 0}
 .stats div{border-left:2px solid var(--acc);padding-left:14px}
-.stats b{display:block;font-size:28px;letter-spacing:-.02em}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em}
 .stats span{color:var(--mut);font-size:14px}
 .nl{background:var(--bg2);text-align:center}
 .nl form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:0 auto}
 .nl input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
 #ok{color:var(--acc);margin-top:14px;min-height:1.5em}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-@media(max-width:900px){.hero .w,.li .w{grid-template-columns:1fr}.hero .w{padding-top:56px}.art{max-width:520px}header .btn{display:none}}
-@media(max-width:600px){nav a{padding:10px 8px;font-size:14px}.stats{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.blink{animation:none!important}}
-.blink{animation:b 2.4s infinite}@keyframes b{50%{opacity:.25}}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:48px}}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="w">
-  <a class="logo" href="#inicio">letsdiscuss<b>.ai</b></a>
-  <nav id="nav">
-    <a href="#inicio" class="on">Início</a>
-    <a href="#artigos" data-c="IA">IA</a>
-    <a href="#artigos" data-c="Data Centers">Data Centers</a>
-    <a href="#artigos" data-c="IT/OT">IT/OT</a>
-    <a href="#artigos" data-c="Tecnologia">Tecnologia</a>
+  <a class="logo" href="./">letsdiscuss<b>.ai</b></a>
+  <nav>
+    <a href="./" class="on">Início</a>
+    <a href="#artigos">Artigos</a>
+    <a href="#linkedin">LinkedIn</a>
     <a href="#sobre">Sobre</a>
   </nav>
   <a class="btn" href="#newsletter">Newsletter</a>
 </div></header>
 
 <main>
-<div class="hero" id="inicio"><div class="w">
+<div class="hero"><div class="w">
   <div>
-    <span class="tag">IA &amp; Adoção</span>
-    <h1>O Brasil está pronto para a revolução dos data centers de IA?</h1>
-    <p class="lead">Com investimentos bilionários chegando ao país e uma demanda crescente por infraestrutura de GPU, o mercado brasileiro de data centers enfrenta seu maior momento de transformação. Entenda o que está em jogo.</p>
-    <div class="row"><a class="btn p" href="#artigos">Ler mais →</a><span class="meta">18 dez 2026 · 8 min de leitura</span></div>
+    <span class="tag">Data Centers &amp; Sustentabilidade</span>
+    <h1>Data center não é vilão: o que o debate brasileiro precisa saber</h1>
+    <p class="lead">Energia, água, conta de luz, ruído e geradores. Os números do Brasil são diferentes dos que circulam no debate, e levam a outras conclusões.</p>
+    <div class="row"><a class="btn p" href="artigos/data-center-nao-e-vilao.html">Ler artigo →</a><span class="meta">21 dez 2026 · 12 min de leitura</span></div>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 520 440" fill="none">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18222d"/><stop offset="1" stop-color="#0e141b"/></linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#13c8f5" stop-opacity=".35"/><stop offset="1" stop-color="#13c8f5" stop-opacity="0"/></radialGradient>
-      </defs>
-      <ellipse cx="260" cy="400" rx="250" ry="34" fill="url(#glow)"/>
-      <g id="racks"></g>
-      <path d="M40 395 H480" stroke="#13c8f5" stroke-opacity=".4"/>
-    </svg>
-  </div>
+  <a href="artigos/data-center-nao-e-vilao.html"><img src="img/data-center-nao-e-vilao.jpg" width="1600" height="900" alt="Vista aérea de um data center cercado por vegetação, painéis solares e turbinas eólicas"></a>
 </div></div>
 
 <section id="artigos"><div class="w">
   <h2>Artigos e análises</h2>
   <p class="sub">Mercado, infraestrutura e operação: o que está mudando em IA, data centers, TI e OT, com a visão de quem vive isso no dia a dia.</p>
-  <div class="filters" id="f"></div>
-  <div class="grid" id="list"></div>
-  <p class="note">Títulos e resumos de exemplo, para substituir pelos seus artigos.</p>
+  <div class="grid">
+    <a class="card" href="artigos/data-center-nao-e-vilao.html">
+      <img src="img/data-center-nao-e-vilao-og.jpg" width="1200" height="675" alt="" loading="lazy">
+      <div class="in">
+        <span><span class="tag">Data Centers</span></span>
+        <h3>Data center não é vilão: o que o debate brasileiro precisa saber</h3>
+        <p>Matriz renovável, circuito fechado de água, quem paga a conexão à rede e o papel real dos geradores, com fontes públicas.</p>
+        <span class="meta">21 dez 2026 · 12 min de leitura</span>
+        <span class="more">Ler artigo →</span>
+      </div>
+    </a>
+    <div class="soon"><b>Novos artigos em breve</b>IA, conectividade e a convergência entre TI e OT nas operações críticas.</div>
+  </div>
 </div></section>
 
 <section class="li" id="linkedin"><div class="w">
-  <div>
-    <span class="tag">LinkedIn</span>
-    <h2 style="margin-top:18px">O que tenho publicado no LinkedIn</h2>
-    <p class="sub">Comentários rápidos sobre notícias do setor, bastidores de operação e discussões com o mercado. Acompanhe e participe da conversa.</p>
-    <a class="btn p" id="lnk" href="https://www.linkedin.com/" target="_blank" rel="noopener">Seguir no LinkedIn →</a>
-  </div>
-  <div id="posts"></div>
+  <span class="tag">LinkedIn</span>
+  <h2 style="margin-top:18px">A conversa continua no LinkedIn</h2>
+  <p class="sub">Comentários sobre notícias do setor, bastidores de operação e discussões com o mercado. Acompanhe e participe.</p>
+  <a class="btn p" href="https://www.linkedin.com/" target="_blank" rel="noopener">Seguir no LinkedIn →</a>
 </div></section>
 
 <section id="sobre"><div class="w" style="max-width:860px">
   <h2>Sobre</h2>
   <p class="sub" style="font-size:18px">O letsdiscuss.ai é um espaço para discutir, com profundidade e sem hype, como a inteligência artificial está redesenhando a infraestrutura digital: dos data centers e da conectividade à convergência entre TI e OT nas operações críticas.</p>
-  <p class="sub">Os textos partem da experiência prática de quem lidera operações de data center, engenharia, segurança, EHS e serviços, e buscam traduzir tendências globais para a realidade do mercado brasileiro.</p>
+  <p class="sub">Os textos partem da experiência prática de quem lidera operações de data center, engenharia, segurança e serviços, e buscam traduzir tendências globais para a realidade do mercado brasileiro.</p>
   <div class="stats">
     <div><b>IA</b><span>Adoção, GPUs e modelos de negócio</span></div>
     <div><b>Data Centers</b><span>Capacidade, energia e operação</span></div>
@@ -134,7 +100,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <section class="nl" id="newsletter"><div class="w">
   <h2>Receba os próximos artigos</h2>
-  <p class="sub" style="margin-inline:auto">Uma curadoria quinzenal do que importa em IA e infraestrutura digital.</p>
+  <p class="sub" style="margin-inline:auto">Avisamos por e-mail quando um novo artigo for publicado.</p>
   <form id="nf"><input id="em" type="email" required placeholder="seu@email.com" aria-label="E-mail"><button class="btn p" type="submit">Inscrever</button></form>
   <p id="ok"></p>
 </div></section>
@@ -144,48 +110,8 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <span>© 2026 letsdiscuss.ai</span>
   <span><a href="#artigos">Artigos</a> · <a href="#linkedin">LinkedIn</a> · <a href="#sobre">Sobre</a></span>
 </div></footer>
-
 <script>
-{
-const A=[
- {c:'IA',t:'GPUs, energia e espaço: os três gargalos da IA no Brasil',d:'Por que a corrida por capacidade de IA esbarra primeiro em energia disponível, densidade por rack e prazos de construção.',m:'7 min',dt:'15 dez 2026'},
- {c:'Data Centers',t:'Refrigeração líquida deixa de ser nicho',d:'Racks acima de 50 kW mudam o projeto do data center. O que muda em engenharia, operação e manutenção.',m:'6 min',dt:'10 dez 2026'},
- {c:'IT/OT',t:'A convergência TI/OT e o novo perímetro de segurança',d:'Sistemas prediais, BMS e EPMS conectados exigem uma nova abordagem de cybersecurity em ambientes críticos.',m:'5 min',dt:'5 dez 2026'},
- {c:'Data Centers',t:'Disponibilidade não se compra, se opera',d:'Tier e certificações são o ponto de partida. A diferença real está em processos, pessoas e disciplina operacional.',m:'6 min',dt:'28 nov 2026'},
- {c:'Tecnologia',t:'Conectividade como diferencial competitivo para IA',d:'Inferência distribuída aumenta a importância de rotas, latência e interconexão entre data centers.',m:'5 min',dt:'20 nov 2026'},
- {c:'IA',t:'IA aplicada à operação de data centers',d:'Manutenção preditiva, análise de alarmes e otimização de energia: onde a IA já entrega resultado na operação.',m:'8 min',dt:'12 nov 2026'}
-];
-const P=[
- {t:'O que os anúncios de investimento em data centers significam para o Brasil',d:'Post no LinkedIn · dez 2026'},
- {t:'Segurança do trabalho em obras de data center: lições de campo',d:'Post no LinkedIn · nov 2026'},
- {t:'Customer Success em infraestrutura crítica: além do SLA',d:'Post no LinkedIn · nov 2026'}
-];
-const cats=['Todos',...new Set(A.map(a=>a.c))];
-let cur='Todos';
-const f=document.getElementById('f'),list=document.getElementById('list');
-function draw(){
-  f.innerHTML=cats.map(c=>`<button type="button" class="${c===cur?'on':''}" data-c="${c}">${c}</button>`).join('');
-  list.innerHTML=A.filter(a=>cur==='Todos'||a.c===cur).map(a=>`<a class="card" href="#artigos"><span><span class="tag">${a.c}</span></span><h3>${a.t}</h3><p>${a.d}</p><span class="meta">${a.dt} · ${a.m} de leitura</span><span class="more" style="margin-top:12px">Ler artigo →</span></a>`).join('');
-}
-f.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
-document.getElementById('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x===a));if(a.dataset.c){cur=a.dataset.c;draw()}});
-document.getElementById('posts').innerHTML=P.map(p=>`<a class="post" href="https://www.linkedin.com/" target="_blank" rel="noopener"><strong>${p.t}</strong><span>${p.d}</span></a>`).join('');
-document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Obrigado! A inscrição será ativada quando a newsletter for conectada.';e.target.reset()});
-// rack illustration
-const g=document.getElementById('racks');let s='';
-[[40,120],[150,70],[260,40],[370,90]].forEach(([x,y],i)=>{
-  const w=100,h=395-y;
-  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#g)" stroke="#223040"/>`;
-  for(let k=0;k<Math.floor((h-24)/22);k++){
-    const yy=y+14+k*22;
-    s+=`<rect x="${x+10}" y="${yy}" width="${w-20}" height="14" rx="2" fill="#0b1016" stroke="#1d2731"/>`;
-    s+=`<circle class="${(k+i)%3===0?'blink':''}" style="animation-delay:${(k*0.37+i)%2.4}s" cx="${x+20}" cy="${yy+7}" r="2.2" fill="${(k*7+i)%11===0?'#f5a524':'#13c8f5'}"/>`;
-    s+=`<rect x="${x+30}" y="${yy+5}" width="${20+((k*13+i*7)%40)}" height="4" rx="2" fill="#13c8f5" fill-opacity=".18"/>`;
-  }
-});
-g.innerHTML=s;
-draw();
-}
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Obrigado! A inscrição será ativada em breve.';e.target.reset()});
 </script>
 </body>
 </html>
