@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disponibilidade sob intenção: cybersegurança de OT em infraestrutura crítica · letsdiscuss.ai</title>
+<meta name="claude:search" content="Artigo de opinião em português sobre operação de data centers e infraestrutura crítica: Em TI, cybersegurança começa pela confidencialidade. Em infraestrutura crítica, começa pela disponibilidade. Página de leitura em fundo escuro com imagem de capa. Formato de post de blog ou artigo de revista.">
+<meta name="description" content="Em TI, cybersegurança começa pela confidencialidade. Em infraestrutura crítica, começa pela disponibilidade.">
+<meta property="og:title" content="Disponibilidade sob intenção: cybersegurança de OT em infraestrutura crítica">
+<meta property="og:description" content="Em TI, cybersegurança começa pela confidencialidade. Em infraestrutura crítica, começa pela disponibilidade.">
+<meta property="og:image" content="https://letsdiscuss.ai/img/disponibilidade-sob-intencao.jpg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+.top{padding:56px 0 32px}
+.top .w,.body{max-width:780px}
+.top h1{font-size:clamp(32px,4.6vw,50px)}
+.cover{max-width:1100px;margin:0 auto 48px;padding:0 24px}
+.cover img{border-radius:14px;border:1px solid var(--line);width:100%}
+.body{margin:0 auto;padding:0 24px 80px;font-size:18px;line-height:1.7}
+.body p{margin:0 0 1.2em}
+.body h2{font-size:clamp(24px,3vw,30px);margin:2em 0 .7em}
+.body h3{font-size:19px;margin:2em 0 .5em;color:var(--acc)}
+.body ul,.body ol{padding-left:1.3em;margin:0 0 1.4em}
+.body li{margin-bottom:.6em}
+.body strong{color:#fff}
+.pull{border-left:3px solid var(--acc);padding:4px 0 4px 20px;font-size:21px;font-weight:600;line-height:1.45;margin:1.6em 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:16px;margin:1.6em 0 2em}
+.figs div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.figs b{display:block;font-size:30px;letter-spacing:-.02em;color:var(--acc);line-height:1.1}
+.figs span{color:var(--mut);font-size:14px;line-height:1.4;display:block;margin-top:6px}
+.scroll{overflow-x:auto;margin:1.4em 0 .6em}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+.cap{color:var(--mut);font-size:14px;margin-bottom:1.6em}
+.bio{margin-top:2.4em;padding-top:1.4em;border-top:1px solid var(--line);color:var(--mut);font-style:italic}
+.src{font-size:15px;color:var(--mut)}
+.src h3{color:var(--ink);font-size:16px}
+.src ul{padding-left:1.1em}
+.back{display:inline-block;color:var(--acc);font-weight:600;font-size:15px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="../">letsdiscuss<b>.ai</b></a>
+  <nav>
+    <a href="../">Início</a>
+    <a href="../#artigos">Artigos</a>
+    <a href="../#linkedin">LinkedIn</a>
+    <a href="../#sobre">Sobre</a>
+  </nav>
+  <a class="btn" href="../#newsletter">Newsletter</a>
+</div></header>
+
+<main>
+<div class="top"><div class="w">
+  <a class="back" href="../#artigos">← Todos os artigos</a><br>
+  <span class="tag">IT/OT · Série Disponibilidade, parte 3</span>
+  <h1>Disponibilidade sob intenção: cybersegurança de OT em infraestrutura crítica</h1>
+  <div class="row"><span class="meta">Por Rodrigo Radaieski · 8 set 2026 · 4 min de leitura</span></div>
+</div></div>
+
+<div class="cover"><img src="../img/disponibilidade-sob-intencao.jpg" width="1280" height="720" alt="Sala de servidores de um data center à noite com tubulações de refrigeração e linhas de rede iluminadas ligando os sistemas de operação"></div>
+
+<article class="body">
+<p class="pull">Em TI, cybersegurança começa pela confidencialidade. Em infraestrutura crítica, começa pela disponibilidade.</p>
+<p>Essa inversão explica por que o tema ainda é subestimado em data center. A atenção se concentra onde está o dado — servidor, rede corporativa, nuvem. Mas o que mantém um data center vivo é outra camada.</p>
+<p>Este é o terceiro texto de uma série. No <a href="sla-assinado-uptime-quem-opera.html" style="color:var(--acc)">primeiro</a>, defendi que disponibilidade não se compra, se opera, e que ela se sustenta em pessoas, processos e tecnologia. No <a href="uptime-e-feito-por-pessoas.html" style="color:var(--acc)">segundo</a>, aprofundei o pilar mais difícil de auditar: como se lidera uma equipe de missão crítica. Este fecha o conjunto pelo lado que menos aparece no debate — a governança da tecnologia que opera o ativo físico.</p>
+
+<h2>A camada que mantém o data center vivo</h2>
+<p>BMS, DCIM, controladores de climatização, UPS e distribuição de energia, geradores, subestação, supressão de incêndio, CFTV, controle de acesso, sensores.</p>
+<p>São centenas de sistemas ciberfísicos por site. Conectados. Frequentemente com credencial de fábrica. Muitos operados remotamente por terceiros. Alguns intocados desde o comissionamento.</p>
+<p>Não é um risco de TI com consequência de TI. É um risco de TI com consequência física. E precisa ser gerido como risco operacional — não como item de roadmap de segurança.</p>
+
+<h2>Primeiro problema: ninguém protege o que não vê</h2>
+<p>A parcela de organizações que declara visibilidade completa dos ativos de OT dentro da operação de segurança caiu de 10% para 5% no último ano. Menos de 10% das redes OT no mundo têm monitoramento de rede. E cerca de 30% das respostas a incidente em 2025 começaram não com um alerta, mas com um operador dizendo "tem algo estranho".</p>
+<div class="figs">
+  <div><b>5%</b><span>das organizações declaram visibilidade completa dos ativos de OT</span></div>
+  <div><b>&lt;10%</b><span>das redes OT no mundo têm monitoramento de rede</span></div>
+  <div><b>~30%</b><span>das respostas a incidente em 2025 começaram com um operador, não com um alerta</span></div>
+</div>
+<p>Isso não é detecção. É intuição — e intuição não escala, não audita e não entra em SLA.</p>
+<p>Um dado que deveria incomodar qualquer operador: levantamento identificou cerca de 20 mil ferramentas de DCIM alcançáveis pela internet aberta, boa parte ainda com senha de fábrica. O DCIM é justamente o sistema que enxerga energia, refrigeração, rack e ambiente ao mesmo tempo.</p>
+
+<h2>Segundo problema: o terceiro é o caminho, não a exceção</h2>
+<p>O elo mais frágil raramente carrega o seu crachá. Integrador, fabricante de BMS, prestador de manutenção, fornecedor de detecção e combate a incêndio — cada um com acesso remoto, muitas vezes permanente, quase sempre pouco monitorado.</p>
+<p>Os números do mundo industrial descrevem bem o padrão: 88% das organizações permitem acesso remoto de terceiros ao ambiente de OT, 60% concedem esse acesso a mais de cem partes externas, e mais da metade admite que esse acesso não é monitorado de forma centralizada. Em paralelo, a participação de terceiros nas violações reportadas dobrou de 15% para 30% em um único ano — a maior variação já registrada — e segue subindo.</p>
+<p>E comprometimento via cadeia de suprimento é o que mais demora a ser contido: cerca de 267 dias, o ciclo mais longo entre todos os vetores medidos.</p>
+<p>Um sensor de temperatura com credencial default a um salto de rede do controlador que comanda a climatização não é problema de firmware. É decisão de arquitetura que alguém escolheu não revisitar.</p>
+
+<h2>O que trato como condição de operação, não como projeto</h2>
+<ol>
+<li><strong>Inventário e visibilidade contínua de OT.</strong> Ativo, firmware, protocolo, quem acessa e por onde. Descoberta contínua, não planilha revisada uma vez por ano. Sem isso, todo o resto é opinião.</li>
+<li><strong>Segmentação com negação por padrão.</strong> Automação predial, energia e segurança física não compartilham segmento com TI corporativa. Allow-list explícita — e nenhuma exceção "temporária" que virou permanente.</li>
+<li><strong>Governança de acesso de terceiros.</strong> Acesso sob demanda, com janela, aprovação nominal, sessão gravada e revogação automática. Fornecedor não tem VPN aberta; tem autorização com prazo.</li>
+<li><strong>Risco de OT no mesmo registro de risco do negócio.</strong> Priorização por consequência operacional — o que derruba sala, o que ameaça pessoa, o que quebra SLA — e não por score genérico de vulnerabilidade. Risco de OT que só existe no relatório de segurança não está sendo gerido.</li>
+<li><strong>Monitoramento de OT dentro do centro de operação.</strong> Quem vê o alarme de temperatura precisa ver o evento de rede, na mesma tela e no mesmo turno. Anomalia que aparece no relatório do mês seguinte não é detecção, é arqueologia.</li>
+<li><strong>Resposta a incidente ensaiada junto com a operação.</strong> No evento, o playbook de cyber e o EOP da operação precisam ser o mesmo documento. Descobrir que não são, durante o evento, é caro.</li>
+<li><strong>Segurança como requisito de contrato e de compra.</strong> IEC 62443 como linguagem comum com o fornecedor, canal de divulgação de vulnerabilidade e compromisso de ciclo de vida exigidos antes da assinatura — não depois do incidente.</li>
+</ol>
+
+<h2>O mercado já se moveu</h2>
+<p>Mesmo onde a regulação ainda não chegou. O Reino Unido classificou data center como infraestrutura nacional crítica. O NERC emitiu alerta raro de nível 3 sobre o comportamento de grandes cargas na rede. E seguradora hoje pergunta, na renovação, se a rede de OT está separada da rede de TI: deixou de ser diferencial técnico e passou a ser requisito de apólice.</p>
+<p>Quem opera infraestrutura crítica vende uma coisa só: disponibilidade.</p>
+<p class="pull">Redundância protege a disponibilidade contra falha. Só governança protege contra intenção.</p>
+<p>E nessa camada o adversário não precisa ser sofisticado. Basta que a gente não esteja olhando.</p>
+<p class="cap">Publicado originalmente no <a href="https://www.linkedin.com/pulse/disponibilidade-sob-intenção-cybersegurança-de-ot-em-radaieski-wlk6f/" target="_blank" rel="noopener" style="color:var(--acc)">LinkedIn</a>.</p>
+</article>
+</main>
+
+<footer><div class="w">
+  <span>© 2026 letsdiscuss.ai</span>
+  <span><a href="../#artigos">Artigos</a> · <a href="../#linkedin">LinkedIn</a> · <a href="../#sobre">Sobre</a></span>
+</div></footer>
+</body>
+</html>
