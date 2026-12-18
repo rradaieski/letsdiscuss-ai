@@ -27,3 +27,4 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media(max-width:900px){header .btn{display:none}}
 @media(max-width:600px){nav a{padding:10px 8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.body a{color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.body a:hover{text-decoration-thickness:2px}
