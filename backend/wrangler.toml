@@ -1,0 +1,26 @@
+name = "letsdiscuss-comments"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITE_ORIGINS = "https://letsdiscuss.ai,https://www.letsdiscuss.ai"
+ARTICLES_BASE_URL = "https://letsdiscuss.ai/artigos/"
+AI_MODEL = "claude-haiku-5-5"
+SUMMARY_EVERY = "5"
+SUMMARY_MIN_COMMENTS = "3"
+
+# Segredos (wrangler secret put <NOME>), nunca neste arquivo:
+# LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, ANTHROPIC_API_KEY, ADMIN_EMAILS
+# Opcionais para aviso por e-mail: RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM
+
+[[d1_databases]]
+binding = "DB"
+database_name = "letsdiscuss"
+database_id = "PREENCHER_APOS_CRIAR"
+
+[triggers]
+crons = ["0 9 * * *"]
+
+[observability]
+enabled = true

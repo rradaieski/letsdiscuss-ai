@@ -37,6 +37,8 @@ def page(slug,title,desc,tag,date,mins,alt,body,li):
 {body}
 <p class="cap">Publicado originalmente no <a href="{li}" target="_blank" rel="noopener" style="color:var(--acc)">LinkedIn</a>.</p>
 </article>
+<section id="discussao" data-slug="{slug}"></section>
+<script src="../js/comments.js" defer></script>
 </main>
 
 {ftr}'''
