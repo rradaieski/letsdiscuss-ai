@@ -1,6 +1,6 @@
 // Painel de moderação do letsdiscuss.ai: fila de comentários duvidosos e controle das sínteses.
 (function () {
-  var DEFAULT_API = "https://letsdiscuss-comments.PREENCHER.workers.dev";
+  var DEFAULT_API = "https://letsdiscuss-comments.letsdiscuss-comments.workers.dev";
   var TOKEN_KEY = "ld_token";
   var root = document.getElementById("adm");
   var API = (root.getAttribute("data-api") || DEFAULT_API).replace(/\/$/, "");

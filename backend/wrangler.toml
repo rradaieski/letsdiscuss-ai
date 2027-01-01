@@ -17,7 +17,7 @@ SUMMARY_MIN_COMMENTS = "3"
 [[d1_databases]]
 binding = "DB"
 database_name = "letsdiscuss"
-database_id = "PREENCHER_APOS_CRIAR"
+database_id = "3117ba85-3867-4c1a-a222-d09617431871"
 
 [triggers]
 crons = ["0 9 * * *"]

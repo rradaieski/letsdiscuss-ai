@@ -1,7 +1,7 @@
 // Discussão dos artigos do letsdiscuss.ai: login com LinkedIn, comentários moderados por IA e síntese do debate.
 // Uso: <section id="discussao" data-slug="slug-do-artigo"></section> + <script src="../js/comments.js" defer></script>
 (function () {
-  var DEFAULT_API = "https://letsdiscuss-comments.PREENCHER.workers.dev";
+  var DEFAULT_API = "https://letsdiscuss-comments.letsdiscuss-comments.workers.dev";
   var TOKEN_KEY = "ld_token";
   var root = document.getElementById("discussao");
   if (!root) return;
