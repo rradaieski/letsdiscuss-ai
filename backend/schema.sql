@@ -53,3 +53,29 @@ CREATE TABLE IF NOT EXISTS oauth_states (
   return_to TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Newsletter. status: pending (falta confirmar) | confirmed. Quem cancela é apagado.
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  token TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL DEFAULT 'pending',
+  consent_at TEXT NOT NULL DEFAULT (datetime('now')),
+  confirm_sent_at TEXT,
+  confirmed_at TEXT
+);
+
+-- Um envio por artigo; deliveries registra quem já recebeu (evita e-mail repetido).
+CREATE TABLE IF NOT EXISTS newsletter_issues (
+  slug TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS newsletter_deliveries (
+  slug TEXT NOT NULL REFERENCES newsletter_issues(slug) ON DELETE CASCADE,
+  subscriber_id INTEGER NOT NULL,
+  sent_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (slug, subscriber_id)
+);
+CREATE INDEX IF NOT EXISTS idx_deliveries_sent ON newsletter_deliveries(sent_at);

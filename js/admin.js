@@ -3,9 +3,9 @@
   var DEFAULT_API = "https://letsdiscuss-comments.letsdiscuss-comments.workers.dev";
   var TOKEN_KEY = "ld_token";
   var root = document.getElementById("adm");
-  var API = (root.getAttribute("data-api") || DEFAULT_API).replace(/\/$/, "");
+  var API = (root.getAttribute("data-api") || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787" : DEFAULT_API)).replace(/\/$/, "");
   var tab = "pending";
-  var TABS = [["pending", "Para revisar"], ["rejected", "Bloqueados"], ["approved", "Publicados"], ["summaries", "Sínteses"]];
+  var TABS = [["pending", "Para revisar"], ["rejected", "Bloqueados"], ["approved", "Publicados"], ["summaries", "Sínteses"], ["newsletter", "Newsletter"]];
   var LABEL = { respeitoso: "respeitoso", aspero: "áspero", ofensivo: "ofensivo", no_tema: "no tema", tangente: "tangente", fora_do_tema: "fora do tema", spam: "spam" };
 
   var m = location.hash.match(/ld_token=([A-Za-z0-9_-]+)/);
@@ -78,17 +78,49 @@
     ]);
   }
 
+  // Lista os artigos a partir da capa e mostra o que já foi enviado.
+  function newsletter(d) {
+    return fetch("index.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), slugs = [];
+      doc.querySelectorAll('a[href^="artigos/"]').forEach(function (a) {
+        var s = a.getAttribute("href").replace(/^artigos\//, "").replace(/\.html.*$/, "");
+        if (slugs.indexOf(s) < 0) slugs.push(s);
+      });
+      var sent = {};
+      d.issues.forEach(function (i) { sent[i.slug] = i; });
+      var nodes = [tabs(), el("p", { class: "meta", text: d.confirmed + " inscritos confirmados · " + d.pending + " aguardando confirmação" })];
+      if (!d.mail_ready) nodes.push(el("p", { class: "meta", text: "O envio de e-mails ainda não foi configurado. As inscrições estão sendo guardadas." }));
+      slugs.forEach(function (s) {
+        var path = "/api/admin/newsletter/" + s, i = sent[s];
+        nodes.push(el("div", { class: "item" }, [
+          el("div", { class: "h" }, [el("a", { href: "artigos/" + s + ".html", text: s }), i ? el("span", { class: "meta", text: "enviado a " + i.sent + " · " + fmt(i.created_at) }) : null]),
+          d.mail_ready && !i ? el("div", { class: "acts" }, [
+            el("button", { class: "btn", type: "button", text: "Enviar teste para mim", onclick: function () {
+              api(path, { method: "POST", body: { action: "test" } }).then(function () { alert("Teste enviado."); }).catch(function (e) { alert(e.message); });
+            } }),
+            el("button", { class: "btn p", type: "button", text: "Enviar aos inscritos", onclick: function () {
+              if (confirm("Enviar este artigo a " + d.confirmed + " inscritos? Não é possível desfazer.")) act(path, "send");
+            } })
+          ]) : null
+        ]));
+      });
+      show(nodes);
+    });
+  }
+
   function load() {
     if (!token()) return login("Entre com o LinkedIn do administrador.");
+    if (tab === "newsletter") return api("/api/admin/newsletter").then(newsletter).catch(failed);
     var req = tab === "summaries" ? api("/api/admin/summaries") : api("/api/admin/comments?status=" + tab);
     req.then(function (d) {
       var items = tab === "summaries" ? d.summaries.map(summaryItem) : d.comments.map(commentItem);
       show([tabs(d.counts), items.length ? el("div", null, items) : el("p", { class: "empty", text: "Nada aqui." })]);
-    }).catch(function (e) {
-      if (e.status === 401) { try { localStorage.removeItem(TOKEN_KEY); } catch (x) {} return login("Sessão expirada. Entre de novo."); }
-      if (e.status === 403) return show([el("p", { class: "meta", text: "Esta conta não tem acesso à moderação." })]);
-      show([el("p", { class: "meta", text: e.message })]);
-    });
+    }).catch(failed);
+  }
+  function failed(e) {
+    if (e.status === 401) { try { localStorage.removeItem(TOKEN_KEY); } catch (x) {} return login("Sessão expirada. Entre de novo."); }
+    if (e.status === 403) return show([el("p", { class: "meta", text: "Esta conta não tem acesso à moderação." })]);
+    show([el("p", { class: "meta", text: e.message })]);
   }
   load();
 })();

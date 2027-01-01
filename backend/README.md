@@ -12,6 +12,12 @@ O site continua estático no GitHub Pages. Nos artigos, `js/comments.js` monta a
 - **Administrador:** quem entra com um e-mail listado em `ADMIN_EMAILS` (e verificado pelo LinkedIn).
 - **LGPD:** `DELETE /api/me` apaga a conta, as sessões e todos os comentários da pessoa.
 
+## Newsletter
+
+- O formulário da capa chama `POST /api/newsletter/subscribe`. O endereço fica em `subscribers` como `pending` até a pessoa confirmar em `/newsletter.html`. Cancelar apaga o registro.
+- O envio usa o Resend: domínio letsdiscuss.ai verificado lá e o segredo `RESEND_API_KEY` no Worker. Sem o segredo, as inscrições são guardadas; as confirmações saem na rodada diária (9h UTC) depois que ele existir.
+- Cada artigo é enviado pela aba "Newsletter" do `/admin.html`, uma única vez. Acima do limite diário (`NEWSLETTER_DAILY_LIMIT`, 100 no plano gratuito), o restante sai nas rodadas diárias seguintes.
+
 ## Publicar
 
 ```bash

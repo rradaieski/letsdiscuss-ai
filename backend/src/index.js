@@ -1,6 +1,7 @@
 // Backend da ferramenta de discussão do letsdiscuss.ai (Cloudflare Worker + D1).
 import { finishLogin, startLogin, currentUser, requireUser, requireAdmin } from "./auth.js";
 import { moderate, summarize, SUMMARY_MAX_COMMENTS } from "./ai.js";
+import { newsletterDaily, newsletterRoute } from "./newsletter.js";
 import { HttpError, SLUG_RE, corsHeaders, json, readJson } from "./util.js";
 
 const MAX_BODY = 3000;
@@ -247,6 +248,8 @@ async function route(request, env, ctx) {
   if ((m = path.match(/^\/api\/admin\/comments\/(\d+)$/)) && method === "POST") return adminCommentAction(request, env, ctx, Number(m[1]));
   if (method === "GET" && path === "/api/admin/summaries") return adminSummaries(request, env);
   if ((m = path.match(/^\/api\/admin\/summaries\/([^/]+)$/)) && method === "POST") return adminSummaryAction(request, env, m[1]);
+  const newsletter = newsletterRoute(request, env, ctx, { method, path, getArticle });
+  if (newsletter) return newsletter;
   if (path === "/") return json({ service: "letsdiscuss-comments", ok: true });
   throw new HttpError(404, "Rota não encontrada");
 }
@@ -269,8 +272,9 @@ export default {
     return out;
   },
 
-  // Rodada diária: atualiza a síntese de artigos com comentários novos desde a última versão.
+  // Rodada diária: newsletter e síntese de artigos com comentários novos desde a última versão.
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(newsletterDaily(env));
     const { results } = await env.DB.prepare(
       `SELECT c.thread FROM comments c LEFT JOIN summaries s ON s.thread = c.thread
        WHERE c.status = 'approved' GROUP BY c.thread

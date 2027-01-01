@@ -32,6 +32,7 @@
 .stats span{color:var(--mut);font-size:14px}
 .nl{background:var(--bg2);text-align:center}
 .nl form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:0 auto}
+.nl .hp{position:absolute;left:-9999px}
 .nl input{flex:1 1 240px;min-height:48px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
 #ok{color:var(--acc);margin-top:14px;min-height:1.5em}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr;padding-top:48px}}
@@ -129,8 +130,9 @@
 <section class="nl" id="newsletter"><div class="w">
   <h2>Receba os próximos artigos</h2>
   <p class="sub" style="margin-inline:auto">Avisamos por e-mail quando um novo artigo for publicado.</p>
-  <form id="nf"><input id="em" type="email" required placeholder="seu@email.com" aria-label="E-mail"><button class="btn p" type="submit">Inscrever</button></form>
-  <p id="ok"></p>
+  <form id="nf"><input id="em" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="seu@email.com" aria-label="E-mail"><input class="hp" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn p" type="submit">Inscrever</button></form>
+  <p class="meta" style="margin-top:14px">Ao se inscrever, você concorda em receber avisos de novos artigos por e-mail. Você pode cancelar quando quiser. <a href="privacidade.html#newsletter" style="text-decoration:underline">Política de privacidade</a></p>
+  <p id="ok" role="status"></p>
 </div></section>
 </main>
 
@@ -138,8 +140,6 @@
   <span>© 2026 letsdiscuss.ai</span>
   <span><a href="#artigos">Artigos</a> · <a href="#linkedin">LinkedIn</a> · <a href="#sobre">Sobre</a> · <a href="privacidade.html">Privacidade</a> · <a href="#" data-cookies>Cookies</a></span>
 </div></footer>
-<script>
-document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Obrigado! A inscrição será ativada em breve.';e.target.reset()});
-</script>
+<script src="js/newsletter.js" defer></script>
 </body>
 </html>
